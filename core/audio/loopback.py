@@ -22,7 +22,6 @@ from __future__ import annotations
 import ctypes
 import logging
 import threading
-import time
 from ctypes import POINTER, byref, c_void_p, wintypes
 
 import numpy as np

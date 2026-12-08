@@ -7,11 +7,9 @@
 закрыть его можно было только Диспетчером задач. Выход обязан идти
 сигналом: его Qt сама доставляет в поток окна.
 """
-import re
 import sys
 from pathlib import Path
 
-import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 

@@ -146,7 +146,7 @@ def main() -> int:
         # и часть документов молча слипнётся с соседями. Предлагаем
         # шаблон, покрывающий оба написания.
         head = " ".join(marker.split()[:3])
-        family = [l for _, _, l in scored if l.startswith(head) and l != marker]
+        family = [ln for _, _, ln in scored if ln.startswith(head) and ln != marker]
         if family:
             print(f"Та же шапка иначе: {'; '.join(x[:40] for x in family)}")
             print(f"Учесть обе: --regex \"^{re.escape(head)}\"")

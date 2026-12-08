@@ -249,15 +249,15 @@ class OllamaClient:
         try:
             lines = response.iter_lines(decode_unicode=True)
             yield from self._read_stream(lines, response, deadline,
-                                         on_thinking)
+                                         on_thinking, budget)
         except requests.RequestException as exc:
             response.close()
             raise LLMUnavailable(
                 f"Связь с Ollama оборвалась на полуслове: {exc}") from exc
 
     def _read_stream(self, lines, response, deadline: float,
-                     on_thinking: "Callable[[str], None] | None"
-                     ) -> Iterator[str]:
+                     on_thinking: "Callable[[str], None] | None",
+                     budget: float) -> Iterator[str]:
         """Разбор потока ответа. Вынесен отдельно, чтобы обрыв связи
         внутри него ловился одним местом выше."""
         for line in lines:

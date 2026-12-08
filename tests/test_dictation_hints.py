@@ -20,7 +20,7 @@ from core.documents import advise  # noqa: E402
 def test_every_missing_item_says_what_to_say(kind):
     text = advise("", kind).as_text()
     for item in advise("", kind).missing:
-        line = next(l for l in text.split("\n") if item.title in l)
+        line = next(ln for ln in text.split("\n") if item.title in ln)
         assert item.hint in line, item.title
 
 
@@ -57,8 +57,8 @@ def test_covered_items_stay_short():
     advice = advise("меня задержали сотрудники лспд", "proceedings")
     assert advice.covered
     for item in advice.covered:
-        line = next(l for l in advice.as_text().split("\n")
-                    if item.title in l)
+        line = next(ln for ln in advice.as_text().split("\n")
+                    if item.title in ln)
         assert line.strip() == f"[x] {item.title}"
 
 

@@ -94,7 +94,7 @@ class Template:
 
     @property
     def preview(self) -> str:
-        first = next((l.strip() for l in self.text.splitlines() if l.strip()), "")
+        first = next((ln.strip() for ln in self.text.splitlines() if ln.strip()), "")
         return first[:60]
 
 

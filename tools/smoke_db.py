@@ -74,7 +74,7 @@ def main() -> int:
         found = db.get_rule("6.26")
         if found:
             rule = found[0]
-            print(f"\n4) Поиск по номеру 6.26:")
+            print("\n4) Поиск по номеру 6.26:")
             print(f"   {rule.citation()}")
             print(f"   {rule.text[:110]}...")
             print(f"   санкция: {rule.sanction}")
