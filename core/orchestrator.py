@@ -21,6 +21,8 @@ from core.answer import (check_answer, dedupe_citations,
                          fold_citations, generate_checked,
                          strip_service_blocks, wrong_attribution)
 from core import clipboard
+from core.casework import (Episode, episodes_for_prompt, filter_review_notes,
+                           parse_episodes, revision_is_better)
 from core.audio.loopback import LoopbackError
 from core.audio.mic import MicRecorder, MicRecorderError
 from core.audio.other import OtherSpeakerRecorder

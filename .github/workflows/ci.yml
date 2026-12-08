@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  checks:
+    # Windows: the app is Windows-only (sounddevice/PortAudio, PySide6) and the wheels need no system packages there
+    runs-on: windows-latest
+    env:
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Lint (ruff)
+        run: |
+          pip install ruff
+          ruff check .
+      - name: Tests
+        # faster-whisper and the legal-vector stack are not installed; tests that need them skip themselves
+        run: |
+          pip install pytest PyYAML requests numpy sounddevice PySide6-Essentials
+          python -m pytest tests -q -rs

@@ -14,7 +14,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from core.config import Config  # noqa: E402
-from core.documents import KINDS, TemplateStore  # noqa: E402
+from core.documents import TemplateStore  # noqa: E402
 from core.prompts import document_prompt  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent

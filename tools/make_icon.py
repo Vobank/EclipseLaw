@@ -229,7 +229,7 @@ def write_ico(path: Path, images: list[QImage]) -> None:
 
 
 def main() -> int:
-    app = QApplication.instance() or QApplication(sys.argv)
+    app = QApplication.instance() or QApplication(sys.argv)  # noqa: F841  (the QApplication must exist for QPainter; the name is only a keep-alive)
     assets = Path(__file__).resolve().parent.parent / "assets"
     assets.mkdir(exist_ok=True)
 
